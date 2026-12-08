@@ -46,6 +46,9 @@ public class FieldValidator {
   }
 
   public void checkDomain(@NonNull String domain) {
+    if (domain.isEmpty() || domain.length() > 64) {
+      throw new ValidationException(DOMAIN, "Domain must be 1 to 64 characters long, got '%d'", domain.length());
+    }
     try {
       URI uri = new URI(null, null, domain, 0, null, null, null);
     } catch (URISyntaxException e) {

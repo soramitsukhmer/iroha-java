@@ -44,7 +44,7 @@ class FieldValidatorTest extends Specification {
         account = "bogdan"
         key = "key"
         value = "value"
-        domain = "amount"
+        domain << ["amount", "a", "a" * 60 + ".org"]
         asset = "usd"
         address = "127.0.0.1:1337"
         role = "role"
@@ -153,6 +153,9 @@ class FieldValidatorTest extends Specification {
         TIMESTAMP     | -5 // can't be negative
         DOMAIN        | "" // empty
         DOMAIN        | "bogdan!com" // invalid domain
+        DOMAIN        | ("a" * 61 + ".org")
+        ACCOUNT_ID    | ("alice@" + "a" * 61 + ".org")
+        ASSET_ID      | ("usd#" + "a" * 61 + ".org")
         DESCRIPTION   | "1" * 100 // too long
 
     }
